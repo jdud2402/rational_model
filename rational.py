@@ -70,9 +70,9 @@ class dLocalMAP:
     def stimulate(self, stim):
         """Argmax of P(k|F) + P(0|F)"""
         winner = np.argmax( self.posterior(stim) )
-        print "Stim: ", stim
-        print "Partition: ", self.partition
-        print self.posterior(stim)
+        print("Stim: ", stim)
+        print("Partition: ", self.partition)
+        print(self.posterior(stim))
         
         if len(self.partition[winner]) == 0:
             self.partition.append( [] )
@@ -86,7 +86,7 @@ class dLocalMAP:
         for i in range(len(stimulus)):
             if stimulus[i] < 0:
                 if qdim != -1:
-                    raise Exception, "ERROR: Multiple dimensions queried."
+                    raise Exception ("ERROR: Multiple dimensions queried.")
                 qdim = i
         
         self.N = sum([len(x) for x in self.partition])
@@ -104,7 +104,7 @@ def testlocalmapD():
     """
     Tests the Anderson's ratinal model using the Medin & Schaffer (1978) data.
     
-    This script will print out the probability that each item belongs to each
+    This script will print(out the probability that each item belongs to each
     of the existing clusters or to a new cluster, and the model assign it to
     the most likely cluster. To see that the model is working correctly, you
     can follow along with Anderson (1991), which steps through in the same way.
@@ -127,9 +127,9 @@ def testlocalmapD():
         shuffle(stims)
         for s in stims:
             model.stimulate(s)
-        print model.partition
+        print(model.partition)
         
-        print "Prob vals for 0,0,0,0,?", model.query( [0]*(len(stims[0])-1) + [-1] )
+        print("Prob vals for 0,0,0,0,?)", model.query( [0]*(len(stims[0])-1) + [-1]))
 
 def main():
     testlocalmapD()
